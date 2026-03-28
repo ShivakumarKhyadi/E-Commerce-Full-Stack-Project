@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — ShopStar</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-bg"></div>
+    <div class="auth-card">
+        <div class="auth-logo gradient-text">⭐ ShopStar</div>
+        <div class="auth-subtitle">Create your account to start shopping.</div>
+
+        <form id="register-form">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="form-group">
+                    <label class="form-label" for="firstName">First Name *</label>
+                    <input type="text" id="firstName" class="form-input" placeholder="John" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="lastName">Last Name *</label>
+                    <input type="text" id="lastName" class="form-input" placeholder="Doe" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="email">Email Address *</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">📧</span>
+                    <input type="email" id="email" class="form-input" placeholder="you@example.com" required autocomplete="email">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="phone">Phone Number</label>
+                <input type="tel" id="phone" class="form-input" placeholder="+91 98765 43210">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="address">Delivery Address</label>
+                <textarea id="address" class="form-textarea" placeholder="House No, Street, City, Pincode" style="min-height:70px"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password *</label>
+                <div style="position:relative">
+                    <input type="password" id="password" class="form-input" placeholder="Min. 6 characters" required autocomplete="new-password">
+                </div>
+                <div style="margin-top:8px">
+                    <div style="height:4px;background:var(--border);border-radius:2px;overflow:hidden">
+                        <div id="password-strength" style="height:100%;width:0;transition:all .3s;border-radius:2px"></div>
+                    </div>
+                    <span id="strength-label" style="font-size:.75rem;color:var(--text-muted)"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="confirmPassword">Confirm Password *</label>
+                <input type="password" id="confirmPassword" class="form-input" placeholder="Repeat password" required autocomplete="new-password">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-lg" id="register-btn">
+                Create Account
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="login.html">Sign in →</a>
+        </div>
+        <div style="text-align:center;margin-top:12px">
+            <a href="index.html" style="color:var(--text-muted);font-size:.85rem">← Back to Home</a>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

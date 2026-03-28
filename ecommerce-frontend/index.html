@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShopStar — Premium E-Commerce Store. Shop the latest electronics, fashion, books and more.">
+    <title>ShopStar — Premium E-Commerce</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">⭐ ShopStar</a>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="cart.html" class="nav-link">Cart</a>
+            <a href="register.html" class="nav-link">Register</a>
+        </div>
+        <div class="nav-actions">
+            <a href="cart.html" class="cart-badge">
+                🛒 Cart <span class="cart-count" id="cart-count" style="display:none">0</span>
+            </a>
+            <div id="nav-auth" style="display:flex;gap:8px;align-items:center"></div>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1 class="hero-title">
+                Shop the Future,<br>
+                <span class="gradient-text">Delivered Today.</span>
+            </h1>
+            <p class="hero-description">
+                Discover thousands of premium products across electronics, fashion, books
+                and more — all at unbeatable prices with lightning-fast delivery.
+            </p>
+            <div class="hero-actions">
+                <a href="products.html" class="btn btn-primary btn-lg">
+                    🛍 Shop Now
+                </a>
+                <a href="register.html" class="btn btn-secondary btn-lg">
+                    Create Account
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="hero-stat-value">10K+</div>
+                    <div class="hero-stat-label">Products</div>
+                </div>
+                <div>
+                    <div class="hero-stat-value">50K+</div>
+                    <div class="hero-stat-label">Happy Customers</div>
+                </div>
+                <div>
+                    <div class="hero-stat-value">99%</div>
+                    <div class="hero-stat-label">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual" id="hero-products">
+            <!-- JS will populate with real products -->
+        </div>
+    </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section" id="categories-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Browse <span class="gradient-text">Categories</span></h2>
+            <p class="section-subtitle">Find products in your favourite category</p>
+        </div>
+        <div id="categories-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px">
+            <!-- Categories loaded by JS -->
+            <div class="skeleton category-card"></div>
+            <div class="skeleton category-card"></div>
+            <div class="skeleton category-card"></div>
+            <div class="skeleton category-card"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURED PRODUCTS ===== -->
+<section class="section" style="background:rgba(255,255,255,0.02)">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Featured <span class="gradient-text">Products</span></h2>
+            <p class="section-subtitle">Handpicked premium items just for you</p>
+        </div>
+        <div class="product-grid" id="featured-grid">
+            <!-- Products loaded by JS -->
+        </div>
+        <div style="text-align:center;margin-top:48px">
+            <a href="products.html" class="btn btn-outline btn-lg">View All Products →</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Choose <span class="gradient-text">ShopStar?</span></h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px">
+            <div class="glass-card" style="padding:32px;text-align:center">
+                <div style="font-size:2.5rem;margin-bottom:16px">🚀</div>
+                <h3 style="margin-bottom:8px;font-weight:700">Fast Delivery</h3>
+                <p style="color:var(--text-secondary);font-size:.9rem">Same-day dispatch and next-day delivery available pan-India.</p>
+            </div>
+            <div class="glass-card" style="padding:32px;text-align:center">
+                <div style="font-size:2.5rem;margin-bottom:16px">🔒</div>
+                <h3 style="margin-bottom:8px;font-weight:700">Secure Payments</h3>
+                <p style="color:var(--text-secondary);font-size:.9rem">256-bit SSL encryption on all transactions. Your data is safe.</p>
+            </div>
+            <div class="glass-card" style="padding:32px;text-align:center">
+                <div style="font-size:2.5rem;margin-bottom:16px">🔄</div>
+                <h3 style="margin-bottom:8px;font-weight:700">Easy Returns</h3>
+                <p style="color:var(--text-secondary);font-size:.9rem">30-day hassle-free returns on all eligible products.</p>
+            </div>
+            <div class="glass-card" style="padding:32px;text-align:center">
+                <div style="font-size:2.5rem;margin-bottom:16px">💬</div>
+                <h3 style="margin-bottom:8px;font-weight:700">24/7 Support</h3>
+                <p style="color:var(--text-secondary);font-size:.9rem">Our customer care team is always ready to help you.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand-name gradient-text">⭐ ShopStar</div>
+                <p class="footer-desc">India's most trusted premium online shopping destination. Quality products, unbeatable prices.</p>
+            </div>
+            <div>
+                <div class="footer-heading">Shop</div>
+                <ul class="footer-links">
+                    <li><a href="products.html">All Products</a></li>
+                    <li><a href="products.html?categoryId=1">Electronics</a></li>
+                    <li><a href="products.html?categoryId=2">Clothing</a></li>
+                    <li><a href="products.html?categoryId=3">Books</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-heading">Account</div>
+                <ul class="footer-links">
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="cart.html">My Cart</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-heading">Contact</div>
+                <ul class="footer-links">
+                    <li><a href="#">support@shopstar.in</a></li>
+                    <li><a href="#">+91 99999 00000</a></li>
+                    <li><a href="#">Bengaluru, India</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span class="footer-bottom-text">© 2025 ShopStar. All rights reserved.</span>
+            <span class="footer-bottom-text">Built with Spring Boot + Vanilla JS</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

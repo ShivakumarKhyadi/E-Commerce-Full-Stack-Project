@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — ShopStar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .tab-btn { padding:10px 20px;border-radius:8px;border:none;background:var(--bg-glass);color:var(--text-secondary);cursor:pointer;font-weight:600;transition:all .2s; }
+        .tab-btn.active { background:var(--primary);color:white; }
+        .admin-layout { display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - var(--nav-height));gap:0; }
+        .admin-sidebar { background:var(--bg-secondary);border-right:1px solid var(--border);padding:28px 16px;display:flex;flex-direction:column;gap:8px; }
+        .admin-content { padding:32px; }
+        .sidebar-btn { display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius-sm);border:none;background:none;color:var(--text-secondary);cursor:pointer;font-weight:500;width:100%;text-align:left;transition:all .15s;font-size:.9rem; }
+        .sidebar-btn:hover, .sidebar-btn.active { background:var(--bg-glass);color:var(--text-primary); }
+        .table-wrap { overflow-x:auto;border-radius:var(--radius-md);border:1px solid var(--border); }
+        @media(max-width:768px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{display:flex;flex-direction:row;overflow-x:auto;padding:12px}} 
+    </style>
+</head>
+<body>
+<nav class="navbar"><div class="nav-container">
+    <a href="index.html" class="nav-logo">⭐ ShopStar Admin</a>
+    <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">🏠 Store</a>
+        <div id="nav-auth" style="display:flex;gap:8px;align-items:center"></div>
+    </div>
+</div></nav>
+
+<div style="padding-top:var(--nav-height)">
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+            <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);padding:8px 14px;margin-top:8px">Management</div>
+            <button class="sidebar-btn" data-tab="products">📦 Products</button>
+            <button class="sidebar-btn" data-tab="categories">🏷 Categories</button>
+            <button class="sidebar-btn" data-tab="orders">🧾 Orders</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="admin-content">
+
+            <!-- Products Tab -->
+            <div id="tab-products" class="tab-pane">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+                    <h1 class="page-title" style="font-size:1.5rem">Products</h1>
+                    <button class="btn btn-primary" onclick="openAddProduct()">+ Add Product</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="products-tbody"><tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:40px">Loading…</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Categories Tab -->
+            <div id="tab-categories" class="tab-pane" style="display:none">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+                    <h1 class="page-title" style="font-size:1.5rem">Categories</h1>
+                    <button class="btn btn-primary" onclick="openAddCategory()">+ Add Category</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>ID</th><th>Name</th><th>Products</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="categories-tbody"><tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:40px">Loading…</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="tab-orders" class="tab-pane" style="display:none">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+                    <h1 class="page-title" style="font-size:1.5rem">Orders</h1>
+                    <button class="btn btn-secondary" onclick="loadOrders()">↻ Refresh</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th><th>Change Status</th></tr></thead>
+                        <tbody id="orders-tbody"><tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:40px">Loading…</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Product Modal -->
+<div id="product-modal" class="modal-overlay" style="display:none">
+    <div class="modal">
+        <h2 class="modal-title" id="product-form-title">Add Product</h2>
+        <form id="product-form">
+            <input type="hidden" id="product-id">
+            <div class="form-group"><label class="form-label">Name *</label><input class="form-input" id="p-name" required></div>
+            <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="p-description" style="min-height:70px"></textarea></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="form-group"><label class="form-label">Price (₹) *</label><input type="number" class="form-input" id="p-price" step="0.01" min="0.01" required></div>
+                <div class="form-group"><label class="form-label">Stock *</label><input type="number" class="form-input" id="p-stock" min="0" required></div>
+            </div>
+            <div class="form-group"><label class="form-label">Category *</label><select class="form-select" id="p-category" required></select></div>
+            <div class="form-group"><label class="form-label">Image URL</label><input class="form-input" id="p-image" placeholder="https://..."></div>
+            <div style="display:flex;gap:12px;margin-top:8px">
+                <button type="button" class="btn btn-secondary" onclick="closeProductModal()" style="flex:1">Cancel</button>
+                <button type="submit" class="btn btn-primary" style="flex:1">Save Product</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Category Modal -->
+<div id="category-modal" class="modal-overlay" style="display:none">
+    <div class="modal">
+        <h2 class="modal-title">Add Category</h2>
+        <form id="category-form">
+            <div class="form-group"><label class="form-label">Name *</label><input class="form-input" id="c-name" required></div>
+            <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="c-description" style="min-height:70px"></textarea></div>
+            <div class="form-group"><label class="form-label">Image URL</label><input class="form-input" id="c-image" placeholder="https://..."></div>
+            <div style="display:flex;gap:12px;margin-top:8px">
+                <button type="button" class="btn btn-secondary" onclick="closeCategoryModal()" style="flex:1">Cancel</button>
+                <button type="submit" class="btn btn-primary" style="flex:1">Add Category</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

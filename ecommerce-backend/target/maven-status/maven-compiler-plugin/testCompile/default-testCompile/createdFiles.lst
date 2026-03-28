@@ -1,0 +1,4 @@
+com\ecommerce\controller\AuthControllerTest.class
+com\ecommerce\service\ProductServiceTest.class
+com\ecommerce\service\AuthServiceTest.class
+com\ecommerce\service\CartServiceTest.class
