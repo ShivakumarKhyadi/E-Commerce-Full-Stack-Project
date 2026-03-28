@@ -1,45 +1,45 @@
-# 🛒 E-Commerce Full Stack Application
+🛒 E-Commerce Full Stack Application
 
-A full-stack E-Commerce web application built using **Spring Boot, MySQL, and JavaScript**, featuring secure authentication, product management, and a complete shopping flow.
-
----
-
-## 🚀 Features
-
-* 🔐 User Authentication (JWT-based login & registration)
-* 🛡 Role-Based Authorization (USER / ADMIN)
-* 🛍 Product Management (Add, Update, Delete)
-* 🗂 Category-wise Product Browsing
-* 🛒 Cart Management System
-* 📦 Order Processing
-* 🌐 RESTful APIs
-* 🎨 Responsive Frontend UI
+A full-stack E-Commerce web application built using Spring Boot, MySQL, and JavaScript, featuring secure authentication, product management, and a complete shopping flow.
 
 ---
 
-## 🛠 Tech Stack
+🚀 Features
 
-### Backend
-
-* Java
-* Spring Boot
-* Spring Security
-* JWT Authentication
-* Maven
-
-### Frontend
-
-* HTML
-* CSS
-* JavaScript
-
-### Database
-
-* MySQL
+  🔐 User Authentication (JWT-based login & registration)
+  🛡 Role-Based Authorization (USER / ADMIN)
+  🛍 Product Management (Add, Update, Delete)
+  🗂 Category-wise Product Browsing
+  🛒 Cart Management System
+  📦 Order Processing
+  🌐 RESTful APIs
+  🎨 Responsive Frontend UI
 
 ---
 
-## 📂 Project Structure
+🛠 Tech Stack
+
+Backend
+
+  Java
+  Spring Boot
+  Spring Security
+  JWT Authentication
+  Maven
+
+Frontend
+
+HTML
+CSS
+JavaScript
+
+Database
+
+MySQL
+
+---
+
+📂 Project Structure
 
 ```
 E Commerce Proj/
@@ -57,9 +57,9 @@ E Commerce Proj/
 
 ---
 
-## ⚙️ Setup Instructions
+⚙️ Setup Instructions
 
-### 🔹 Backend Setup
+🔹 Backend Setup
 
 1. Clone the repository:
 
@@ -83,7 +83,7 @@ mvn spring-boot:run
 
 ---
 
-### 🔹 Frontend Setup
+🔹 Frontend Setup
 
 1. Navigate to frontend:
 
@@ -105,57 +105,51 @@ http://localhost:3000
 
 ---
 
-## 🔑 API Endpoints
+ 🔑 API Endpoints
 
-### Authentication
+Authentication
 
-* `POST /api/auth/register`
-* `POST /api/auth/login`
+`POST /api/auth/register`
+`POST /api/auth/login`
 
-### Products
+Products
 
-* `GET /api/products`
-* `POST /api/products` (ADMIN)
-* `PUT /api/products` (ADMIN)
-* `DELETE /api/products` (ADMIN)
+`GET /api/products`
+`POST /api/products` (ADMIN)
+`PUT /api/products` (ADMIN)
+`DELETE /api/products` (ADMIN)
 
-### Cart & Orders
+ Cart & Orders
 
-* `GET /api/cart`
-* `POST /api/orders`
-
----
-
-## 🔐 Security
-
-* JWT-based authentication
-* Stateless session management
-* Role-based access control
+`GET /api/cart`
+`POST /api/orders`
 
 ---
 
-## 📸 Screenshots
+ 🔐 Security
 
-*Add screenshots here (Home, Login, Products, Cart)*
-
----
-
-## 💡 Future Enhancements
-
-* 🔍 Advanced search & filtering
-* ❤️ Wishlist feature
-* 💳 Payment gateway integration
-* 📊 Admin dashboard
+ JWT-based authentication
+ Stateless session management
+ Role-based access control
 
 ---
 
-## 👨‍💻 Author
+ 💡 Future Enhancements
 
-**Shivakumar Khyadi**
+ 🔍 Advanced search & filtering
+ ❤️ Wishlist feature
+ 💳 Payment gateway integration
+ 📊 Admin dashboard
+
+---
+
+👨‍💻 Author
+
+Shivakumar Khyadi
 Electronics & Communication Engineering Graduate
 
 ---
 
-## ⭐ Show Your Support
+⭐ Show Your Support
 
 If you like this project, give it a ⭐ on GitHub!
